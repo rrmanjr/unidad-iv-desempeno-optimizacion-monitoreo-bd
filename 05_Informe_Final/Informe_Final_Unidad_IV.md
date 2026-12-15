@@ -730,3 +730,34 @@ El repositorio contiene los siguientes elementos:
 
 - GuÃ­a prÃ¡ctica de la Unidad IV: DesempeÃ±o, optimizaciÃ³n y monitoreo de bases de datos. Material proporcionado para la asignatura.
 
+
+### 5.4 Comparación experimental del costo de escritura
+
+Para evaluar el impacto de los índices en las operaciones de escritura, se realizaron pruebas adicionales utilizando tablas y colecciones temporales dentro de las bases de datos de prueba.
+
+**PostgreSQL**
+
+Se insertaron 10,000 registros antes y después de crear un índice compuesto sobre `idcliente` y `fecha_venta`.
+
+| Condición | Registros | Tiempo |
+|---|---:|---:|
+| Sin índice adicional | 10,000 | 41.270 ms |
+| Con índice compuesto | 10,000 | 53.360 ms |
+
+El tiempo aumentó 12.090 ms, equivalente aproximadamente a un 29.3%.
+
+**MongoDB**
+
+Se insertaron dos lotes distintos de 10,000 documentos en la colección temporal `PruebaCostoEscritura`.
+
+| Condición | Documentos | Tiempo |
+|---|---:|---:|
+| Sin índice adicional | 10,000 | 182 ms |
+| Con índice compuesto | 10,000 | 172 ms |
+
+En esta ejecución se registró una diferencia de 10 ms a favor de la segunda inserción. Este resultado no demuestra que el índice reduzca el costo de escritura, ya que los tiempos pueden variar por las condiciones de ejecución.
+
+**Interpretación general**
+
+Los índices representan un beneficio para las consultas de lectura, pero también requieren mantenimiento durante las escrituras. Las mediciones realizadas son experimentales, con una ejecución por condición y lotes distintos en MongoDB, por lo que no constituyen una comparación controlada. Se recomienda realizar varias repeticiones para obtener resultados más representativos.
+

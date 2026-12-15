@@ -28,3 +28,18 @@ menos buffers que el indice simple en las mediciones realizadas.
 ## Conclusion
 Para consultas que filtran simultaneamente por idcliente y
 fecha_venta, el indice compuesto resulta conveniente en esta prueba.
+
+## Comparación experimental del costo de escritura
+
+Se realizaron dos inserciones de 10,000 registros en una tabla temporal de PostgreSQL dentro de `bdventas_prueba`.
+
+| Condición | Registros insertados | Tiempo |
+|---|---:|---:|
+| Sin índice adicional | 10,000 | 41.270 ms |
+| Con índice compuesto | 10,000 | 53.360 ms |
+
+El tiempo de inserción aumentó 12.090 ms, aproximadamente un 29.3%, después de crear el índice compuesto.
+
+Esto muestra que los índices pueden incrementar el trabajo necesario durante las operaciones de escritura, debido a su mantenimiento.
+
+**Nota metodológica:** se utilizó la misma tabla temporal y se midió una ejecución por condición. Los resultados corresponden a esta prueba y pueden variar en otras ejecuciones. La tabla original no fue modificada.

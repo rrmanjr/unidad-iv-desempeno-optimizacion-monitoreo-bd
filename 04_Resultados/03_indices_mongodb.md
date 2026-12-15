@@ -40,3 +40,18 @@ El tiempo registrado fue de 1 ms con el índice compuesto, frente a 6 ms con el 
 ## Consideración sobre el costo de escritura
 
 Los índices mejoran las consultas de lectura, pero requieren espacio de almacenamiento y mantenimiento durante las operaciones de inserción, actualización y eliminación. Por ello, deben conservarse los índices que aporten beneficios a las consultas frecuentes.
+
+## Comparación experimental del costo de escritura
+
+Se realizaron dos inserciones de 10,000 documentos en la colección temporal `PruebaCostoEscritura`, dentro de `BDventas_prueba`.
+
+| Condición | Documentos insertados | Tiempo |
+|---|---:|---:|
+| Sin índice adicional | 10,000 | 182 ms |
+| Con índice compuesto | 10,000 | 172 ms |
+
+En esta ejecución, el tiempo registrado con el índice compuesto fue 10 ms menor, aproximadamente un 5.5%.
+
+Este resultado no significa que los índices reduzcan necesariamente el costo de escritura. Su mantenimiento puede generar trabajo adicional y los tiempos pueden variar según las condiciones de ejecución.
+
+**Nota metodológica:** se utilizaron dos lotes distintos de 10,000 documentos y se realizó una ejecución por condición. Los resultados son experimentales y no constituyen una comparación controlada. La colección original `Ventas` no fue modificada.
