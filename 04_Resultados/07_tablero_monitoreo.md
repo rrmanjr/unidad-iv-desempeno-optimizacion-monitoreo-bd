@@ -1,8 +1,8 @@
-\# 07. TABLERO DE MONITOREO DE BASES DE DATOS
+# 07. TABLERO DE MONITOREO DE BASES DE DATOS
 
 
 
-\## 1. Objetivo
+## 1. Objetivo
 
 
 
@@ -14,59 +14,48 @@ El tablero permite identificar el comportamiento de las bases de datos, observar
 
 
 
-\*\*Nota:\*\* Este tablero es una representación documental basada en mediciones realizadas durante las pruebas. No corresponde a una herramienta de monitoreo automatizada ni a una medición en tiempo real.
+**Nota:** Este tablero es una representación documental basada en mediciones realizadas durante las pruebas. No corresponde a una herramienta de monitoreo automatizada ni a una medición en tiempo real.
 
 
 
-\## 2. Indicadores de monitoreo
+## 2. Indicadores de monitoreo
 
 
 
 | N.º | Indicador | Motor | Valor registrado | Unidad |
-
 |---|---|---|---:|---|
-
 | 1 | Tiempo de consulta optimizada por cliente y fecha | PostgreSQL | 0.085 | ms |
-
 | 2 | Filas examinadas en consulta sin índice por cliente | PostgreSQL | 50,000 | filas |
-
 | 3 | Conexiones actuales | PostgreSQL | 3 | conexiones |
-
 | 4 | Tamaño de la base de datos | PostgreSQL | 13 | MB |
-
 | 5 | Tiempo de consulta optimizada por cliente y fecha | MongoDB | 1 | ms |
-
 | 6 | Documentos examinados en consulta sin índice por cliente | MongoDB | 50,000 | documentos |
-
 | 7 | Conexiones actuales | MongoDB | 11 | conexiones |
-
 | 8 | Tamaño de los datos de la base | MongoDB | 6.24 | MB |
-
 | 9 | Bloqueos por interbloqueo detectados | PostgreSQL | 1 | deadlock |
-
 | 10 | Documentos almacenados en la colección Ventas | MongoDB | 50,000 | documentos |
 
 
 
-\## 3. Interpretación de los indicadores
+## 3. Interpretación de los indicadores
 
 
 
-\- \*\*Tiempo de consulta:\*\* después de crear el índice compuesto, PostgreSQL registró 0.085 ms y MongoDB 1 ms en las consultas optimizadas. Los tiempos corresponden a pruebas puntuales y no representan promedios.
+- **Tiempo de consulta:** después de crear el índice compuesto, PostgreSQL registró 0.085 ms y MongoDB 1 ms en las consultas optimizadas. Los tiempos corresponden a pruebas puntuales y no representan promedios.
 
-\- \*\*Filas y documentos examinados:\*\* las consultas iniciales sin índices examinaron 50,000 registros, lo que evidenció la necesidad de optimizar las búsquedas.
+- **Filas y documentos examinados:** las consultas iniciales sin índices examinaron 50,000 registros, lo que evidenció la necesidad de optimizar las búsquedas.
 
-\- \*\*Conexiones:\*\* PostgreSQL registró 3 conexiones y MongoDB 11 conexiones durante las consultas de monitoreo.
+- **Conexiones:** PostgreSQL registró 3 conexiones y MongoDB 11 conexiones durante las consultas de monitoreo.
 
-\- \*\*Almacenamiento:\*\* PostgreSQL ocupó aproximadamente 13 MB y MongoDB registró 6.24 MB de tamaño de datos.
+- **Almacenamiento:** PostgreSQL ocupó aproximadamente 13 MB y MongoDB registró 6.24 MB de tamaño de datos.
 
-\- \*\*Deadlocks:\*\* PostgreSQL registró un interbloqueo durante la prueba controlada de concurrencia, lo que permitió comprobar el mecanismo de detección del motor.
+- **Deadlocks:** PostgreSQL registró un interbloqueo durante la prueba controlada de concurrencia, lo que permitió comprobar el mecanismo de detección del motor.
 
-\- \*\*Volumen de datos:\*\* ambas bases de datos trabajaron con 50,000 ventas para realizar las pruebas de desempeño y optimización.
+- **Volumen de datos:** ambas bases de datos trabajaron con 50,000 ventas para realizar las pruebas de desempeño y optimización.
 
 
 
-\## 4. Representación del tablero
+## 4. Representación del tablero
 
 
 
@@ -74,53 +63,53 @@ El tablero se organiza en cuatro áreas:
 
 
 
-1\. \*\*Rendimiento:\*\* tiempos de respuesta de consultas antes y después de la optimización.
+1. **Rendimiento:** tiempos de respuesta de consultas antes y después de la optimización.
 
-2\. \*\*Actividad:\*\* conexiones y consultas activas en los motores.
+2. **Actividad:** conexiones y consultas activas en los motores.
 
-3\. \*\*Almacenamiento:\*\* tamaño de las bases de datos y volumen de registros.
+3. **Almacenamiento:** tamaño de las bases de datos y volumen de registros.
 
-4\. \*\*Concurrencia:\*\* bloqueos y deadlocks detectados durante las pruebas.
-
-
-
-\## 5. Reporte de incidente de desempeño
+4. **Concurrencia:** bloqueos y deadlocks detectados durante las pruebas.
 
 
 
-\*\*Incidente:\*\* Consulta de larga duración en PostgreSQL.
+## 5. Reporte de incidente de desempeño
 
 
 
-\*\*Motor:\*\* PostgreSQL 16.
+**Incidente:** Consulta de larga duración en PostgreSQL.
 
 
 
-\*\*Procedimiento realizado:\*\* Se ejecutó la instrucción `SELECT pg\_sleep(30);` para simular una consulta de larga duración. Posteriormente, se consultó la vista `pg\_stat\_activity` desde otra sesión para identificar la actividad.
+**Motor:** PostgreSQL 16.
 
 
 
-\*\*Evidencia observada:\*\* Se identificó el proceso PID 548 con la consulta `SELECT pg\_sleep(30);` en estado activo. Al momento de obtener la captura, llevaba aproximadamente 7.75 segundos de ejecución.
+**Procedimiento realizado:** Se ejecutó la instrucción `SELECT pg_sleep(30);` para simular una consulta de larga duración. Posteriormente, se consultó la vista `pg_stat_activity` desde otra sesión para identificar la actividad.
 
 
 
-\*\*Diagnóstico:\*\* La consulta permanecía activa durante la simulación. La vista `pg\_stat\_activity` permitió identificar el proceso, su estado y el tiempo transcurrido.
+**Evidencia observada:** Se identificó el proceso PID 548 con la consulta `SELECT pg_sleep(30);` en estado activo. Al momento de obtener la captura, llevaba aproximadamente 7.75 segundos de ejecución.
 
 
 
-\*\*Acción realizada:\*\* Se monitoreó la consulta desde una segunda sesión, sin modificar los datos de la tabla de ventas.
+**Diagnóstico:** La consulta permanecía activa durante la simulación. La vista `pg_stat_activity` permitió identificar el proceso, su estado y el tiempo transcurrido.
 
 
 
-\*\*Resultado:\*\* Se comprobó que PostgreSQL permite identificar consultas activas y revisar su duración mediante sus vistas estadísticas.
+**Acción realizada:** Se monitoreó la consulta desde una segunda sesión, sin modificar los datos de la tabla de ventas.
 
 
 
-\*\*Evidencia:\*\* `03\_Evidencias/06\_Monitoreo/05\_simulacion\_consulta\_lenta\_postgresql.png`
+**Resultado:** Se comprobó que PostgreSQL permite identificar consultas activas y revisar su duración mediante sus vistas estadísticas.
 
 
 
-\## 6. Conclusión
+**Evidencia:** `03_Evidencias/06_Monitoreo/05_simulacion_consulta_lenta_postgresql.png`
+
+
+
+## 6. Conclusión
 
 
 
@@ -133,4 +122,3 @@ Las pruebas demostraron que el uso de índices adecuados puede reducir considera
 
 
 El tablero se presenta como una maqueta académica basada en resultados reales recopilados durante la práctica. La recolección automática de métricas y la configuración de alertas quedan fuera de la implementación realizada.
-
